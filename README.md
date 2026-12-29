@@ -1,0 +1,44 @@
+# long-tts
+
+[English](README.en.md) · v1.0.0
+
+在手机、电脑和浏览器上离线合成普通话。一个音色，八种语气，输出 24 kHz 单声道语音。
+
+## 试听
+
+**你回来啦，先坐下歇一会儿吧。**
+
+<video controls src="https://raw.githubusercontent.com/anhao/long-tts/main/samples/FP16-mixed.mp4" width="640" height="112" preload="metadata"></video>
+
+**去机场需要在哪里换车？**
+
+<video controls src="https://raw.githubusercontent.com/anhao/long-tts/main/samples/airport.mp4" width="640" height="112" preload="metadata"></video>
+
+**请不要取消订单，把时间改到明天下午三点半。**
+
+<video controls src="https://raw.githubusercontent.com/anhao/long-tts/main/samples/nova15.mp4" width="640" height="112" preload="metadata"></video>
+
+## 快速开始
+
+**浏览器**　[下载离线网页版](https://github.com/anhao/long-tts/releases/download/v1.0.0/long-tts.html)，用 Chrome 打开，输入中文短句即可生成并保存 WAV。模型已内嵌。
+
+**Python**　下载 [FP16.pt](https://github.com/anhao/long-tts/releases/download/v1.0.0/FP16.pt) 放到 `render.py` 旁，在仓库根目录运行以下命令。[其他精度](https://github.com/anhao/long-tts/releases/tag/v1.0.0)
+
+```sh
+python -m pip install -r requirements.txt
+python render.py '[bright]你回来啦，[gentle]先坐下歇一会儿吧。' --model FP16.pt --out welcome.wav
+```
+
+这条命令会生成第一条样音。逗号前用明快的语气打招呼，逗号后转为轻柔。
+
+## 性能
+
+| 测试环境 | 整句合成中位数 | 实时倍速 |
+|---|---:|---:|
+| Mac M5 · 原生 4 线程 | 25.1 ms | 93.9× |
+| 华为 nova 15 · 原生 4 线程 | 45.0 ms | 55.9× |
+| Mac M5 · Chrome 单线程 | 149.7 ms | 16.6× |
+
+用相同的 5 句中文重复测试，计时不含模型加载和播放。[查看测量记录](bench/platforms.csv)
+
+[模型卡](MODEL_CARD.md) · [第三方许可](THIRD_PARTY_NOTICES.md)

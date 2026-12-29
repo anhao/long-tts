@@ -1,0 +1,8 @@
+long-tts v1.0.0
+
+Portions of chibi.py are adapted from src/chibi_tts/model.py in
+simulacra-inc/chibi-tts, commit 862e58717ac5bc9373e6dd9b2f7b6172d6d095bf.
+https://github.com/simulacra-inc/chibi-tts
+Apache License 2.0 (Apache-2.0.txt). Changes include explicit overlap-add
+and complex harmonic response modulation. The training pipeline also
+adapted portions of src/chibi_tts/losses.py. Training code is not bundled.

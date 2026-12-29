@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; worker-src blob:; media-src data: blob:; connect-src 'none'">
+<title>long-tts · 离线语音工作台</title>
+<style>
+*{box-sizing:border-box}body{max-width:780px;padding:40px 22px 60px;margin:auto;font:16px/1.65 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;color:#193837;background:#f5f5ee}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #c4cec5;padding-bottom:13px}header,small{font-size:13px;color:#226458}h1{font-size:clamp(44px,8vw,70px);letter-spacing:-.055em;margin:12px 0 0;line-height:1.3}p{margin:0 0 16px;color:#435b56}textarea,button,select{font:inherit;border:0;border-radius:10px}textarea{font-size:20px;padding:16px;background:#f4f6f3;width:100%;color:inherit;resize:vertical}button,select{padding:9px 18px;cursor:pointer}button{background:#08685c;color:white;font-weight:600}button:disabled{opacity:.48}main,article{background:white;padding:18px 22px;border-radius:18px;margin:10px 0}nav{margin:10px 0 0}audio{width:100%;height:42px;display:block;margin-top:12px}a{color:#08685c}h2{margin:32px 0 8px;font-size:21px}#result{margin-top:15px}footer{font-size:13px;margin-top:24px;color:#54625c}#note{color:#a54321}select{background:#ebefeb}
+</style>
+<header><b>普通话语音合成　/　1.0</b><span>离线 · 24 kHz</span></header>
+<h1>long-tts</h1><p>用自己的句子试试。合成在浏览器里完成，文本不会上传。</p>
+<main><label for="words">输入中文短句</label>
+<textarea id="words" maxlength="80" rows="2">今天阳光很好，我们出去走走吧。</textarea>
+<nav><select id="mood" aria-label="语气"><option>平述</option><option>交谈</option><option>轻柔</option><option>询问</option><option>明快</option><option>清晰播报</option><option>关切</option><option>提醒</option></select>
+<small id="status" role="status">正在初始化本地模型…</small><button disabled id="go">生成语音</button></nav>
+<div id="note" role="alert"></div>
+<div id="result" hidden><div class="line"><small id="info"></small><a id="download" download="long-tts.wav">保存 WAV</a></div>
+<audio controls id="sound" aria-label="本次合成结果"></audio></div></main>
+<h2>逐句试听</h2><p>以下是预先生成的样音，点击每句话下方的播放键即可试听。</p>
+@clips@
+<footer>推理使用 WebAssembly SIMD 单线程，FP16 主权重展开为 FP32。模型已内嵌，可断网使用。分句切换语气的样音由 Python 生成，网页输入框每次可选一种语气。<br><details><summary>作者和第三方许可</summary><pre style="white-space:pre-wrap">@notices@</pre></details></footer>
+<script id="engine" type="text/plain">@worker@</script>
+<script>
+const $=id=>document.getElementById(id);
+let worker,ready,lastUrl;
+function start(){
+ if(worker)worker.terminate();
+ const url=URL.createObjectURL(new Blob([$('engine').textContent],{type:'text/javascript'}));worker=new Worker(url);URL.revokeObjectURL(url);
+ const w=worker;
+ w.onerror=e=>{$('status').textContent='初始化失败，请使用新版 Chrome';console.warn(e.message)};
+ ready=new Promise((ok,fail)=>{w.onmessage=e=>e.data.error?fail(Error(e.data.error)):ok(e.data);w.postMessage({code:'@wasm@',model:'@model@'})});
+ ready.then(r=>{$('status').textContent='本地模型已就绪';$('go').disabled=false}).catch(e=>{$('status').textContent=e.message});
+}
+function ask(text,style=0){return new Promise((ok,fail)=>{worker.onmessage=e=>e.data.error?fail(Error(e.data.error)):ok(e.data);worker.postMessage({text,style})})}
+document.addEventListener('play',e=>document.querySelectorAll('audio').forEach(a=>{if(a!==e.target)a.pause()}),true);
+$('go').onclick=async()=>{
+ const text=$('words').value.trim();$('note').textContent='';
+ if(!/[一-鿿0-9]/.test(text)||/[^一-鿿0-9，。！、？：；…,.!?。:；;\s]/u.test(text)){$('note').textContent='请输入常用汉字、数字和中文标点。';return}
+ $('go').disabled=true;$('status').textContent='正在本地合成…';$('result').hidden=true;$('sound').pause();
+ try{const r=await ask(text,$('mood').selectedIndex);
+ if(lastUrl)URL.revokeObjectURL(lastUrl);
+ lastUrl=URL.createObjectURL(new Blob([r.wav],{type:'audio/wav'}));
+ $('sound').src=lastUrl;$('download').href=lastUrl;
+ $('info').textContent='生成 '+(r.n/24000).toFixed(2)+' 秒音频 · 推理 '+r.total.toFixed(1)+' ms · '+(r.n/24/r.total).toFixed(1)+' 倍实时';
+ $('result').hidden=false;$('status').textContent='合成完成';$('go').disabled=false;
+ }catch(e){$('note').textContent='请缩短句子或换用常用字。';start()}
+};
+start();
+</script></html>
