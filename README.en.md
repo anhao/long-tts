@@ -1,6 +1,6 @@
 # long-tts
 
-[中文](README.md) · [v1.0.0](https://github.com/anhao/long-tts/releases/tag/v1.0.0)
+[中文](README.md) · [Listen online](https://anhao.github.io/long-tts/) · [v1.0.0](https://github.com/anhao/long-tts/releases/tag/v1.0.0)
 
 Offline Mandarin speech synthesis for phones, desktops and browsers. One voice, eight speaking styles and 24 kHz mono output.
 
@@ -16,15 +16,15 @@ For Python, pick one checkpoint. We recommend **FP16**. The offline player inclu
 
 **你回来啦，先坐下歇一会儿吧。**
 
-[Download WAV · 2.51 s](https://raw.githubusercontent.com/anhao/long-tts/main/samples/FP16-mixed.wav)
+[▶ Listen](https://anhao.github.io/long-tts/#welcome) · [Download WAV · 2.51 s](https://raw.githubusercontent.com/anhao/long-tts/main/samples/FP16-mixed.wav)
 
 **去机场需要在哪里换车？**
 
-[Download WAV · 1.93 s](https://raw.githubusercontent.com/anhao/long-tts/main/samples/airport.wav)
+[▶ Listen](https://anhao.github.io/long-tts/#airport) · [Download WAV · 1.93 s](https://raw.githubusercontent.com/anhao/long-tts/main/samples/airport.wav)
 
 **请不要取消订单，把时间改到明天下午三点半。**
 
-[Download WAV · 3.73 s](https://raw.githubusercontent.com/anhao/long-tts/main/samples/nova15.wav)
+[▶ Listen](https://anhao.github.io/long-tts/#order) · [Download WAV · 3.73 s](https://raw.githubusercontent.com/anhao/long-tts/main/samples/nova15.wav)
 
 ## Quick start
 

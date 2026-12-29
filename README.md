@@ -1,6 +1,6 @@
 # long-tts
 
-[English](README.en.md) · [v1.0.0](https://github.com/anhao/long-tts/releases/tag/v1.0.0)
+[English](README.en.md) · [在线试听](https://anhao.github.io/long-tts/) · [v1.0.0](https://github.com/anhao/long-tts/releases/tag/v1.0.0)
 
 在手机、电脑和浏览器上离线合成普通话。一个音色，八种语气，输出 24 kHz 单声道语音。
 
@@ -16,15 +16,15 @@ Python 推理任选一档，推荐 **FP16**。网页版已包含模型和词典�
 
 **你回来啦，先坐下歇一会儿吧。**
 
-[下载 WAV · 2.51 s](https://raw.githubusercontent.com/anhao/long-tts/main/samples/FP16-mixed.wav)
+[▶ 试听](https://anhao.github.io/long-tts/#welcome) · [下载 WAV · 2.51 s](https://raw.githubusercontent.com/anhao/long-tts/main/samples/FP16-mixed.wav)
 
 **去机场需要在哪里换车？**
 
-[下载 WAV · 1.93 s](https://raw.githubusercontent.com/anhao/long-tts/main/samples/airport.wav)
+[▶ 试听](https://anhao.github.io/long-tts/#airport) · [下载 WAV · 1.93 s](https://raw.githubusercontent.com/anhao/long-tts/main/samples/airport.wav)
 
 **请不要取消订单，把时间改到明天下午三点半。**
 
-[下载 WAV · 3.73 s](https://raw.githubusercontent.com/anhao/long-tts/main/samples/nova15.wav)
+[▶ 试听](https://anhao.github.io/long-tts/#order) · [下载 WAV · 3.73 s](https://raw.githubusercontent.com/anhao/long-tts/main/samples/nova15.wav)
 
 ## 快速开始
 
