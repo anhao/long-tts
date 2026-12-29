@@ -1,6 +1,6 @@
 # long-tts
 
-[English](README.en.md) · [在线试听](https://anhao.github.io/long-tts/) · [v1.0.0](https://github.com/anhao/long-tts/releases/tag/v1.0.0)
+[English](README.en.md) · [在线试听](https://anhao.github.io/long-tts/) · [Hugging Face](https://huggingface.co/Alone88/long-tts) · [v1.0.0](https://github.com/anhao/long-tts/releases/tag/v1.0.0)
 
 在手机、电脑和浏览器上离线合成普通话。一个音色，八种语气，输出 24 kHz 单声道语音。
 
