@@ -1,28 +1,36 @@
 # long-tts
 
-[English](README.en.md) · v1.0.0
+[English](README.en.md) · [v1.0.0](https://github.com/anhao/long-tts/releases/tag/v1.0.0)
 
 在手机、电脑和浏览器上离线合成普通话。一个音色，八种语气，输出 24 kHz 单声道语音。
+
+## 模型下载
+
+[FP32.pt](https://github.com/anhao/long-tts/releases/download/v1.0.0/FP32.pt) 34.81 MB · [FP16.pt](https://github.com/anhao/long-tts/releases/download/v1.0.0/FP16.pt) 17.45 MB · [INT8.pt](https://github.com/anhao/long-tts/releases/download/v1.0.0/INT8.pt) 8.98 MB · [INT4.pt](https://github.com/anhao/long-tts/releases/download/v1.0.0/INT4.pt) 5.06 MB
+
+Python 推理任选一档，推荐 **FP16**。网页版已包含模型和词典。
+
+[下载离线网页版](https://github.com/anhao/long-tts/releases/download/v1.0.0/long-tts.html) · [校验值](SHA256SUMS) · [全部文件](https://github.com/anhao/long-tts/releases/tag/v1.0.0)
 
 ## 试听
 
 **你回来啦，先坐下歇一会儿吧。**
 
-<video controls src="https://raw.githubusercontent.com/anhao/long-tts/main/samples/FP16-mixed.mp4" width="640" height="112" preload="metadata"></video>
+[下载 WAV · 2.51 s](https://raw.githubusercontent.com/anhao/long-tts/main/samples/FP16-mixed.wav)
 
 **去机场需要在哪里换车？**
 
-<video controls src="https://raw.githubusercontent.com/anhao/long-tts/main/samples/airport.mp4" width="640" height="112" preload="metadata"></video>
+[下载 WAV · 1.93 s](https://raw.githubusercontent.com/anhao/long-tts/main/samples/airport.wav)
 
 **请不要取消订单，把时间改到明天下午三点半。**
 
-<video controls src="https://raw.githubusercontent.com/anhao/long-tts/main/samples/nova15.mp4" width="640" height="112" preload="metadata"></video>
+[下载 WAV · 3.73 s](https://raw.githubusercontent.com/anhao/long-tts/main/samples/nova15.wav)
 
 ## 快速开始
 
 **浏览器**　[下载离线网页版](https://github.com/anhao/long-tts/releases/download/v1.0.0/long-tts.html)，用 Chrome 打开，输入中文短句即可生成并保存 WAV。模型已内嵌。
 
-**Python**　下载 [FP16.pt](https://github.com/anhao/long-tts/releases/download/v1.0.0/FP16.pt) 放到 `render.py` 旁，在仓库根目录运行以下命令。[其他精度](https://github.com/anhao/long-tts/releases/tag/v1.0.0)
+**Python**　下载 [FP16.pt](https://github.com/anhao/long-tts/releases/download/v1.0.0/FP16.pt) 放到 `render.py` 旁，在仓库根目录运行以下命令。
 
 ```sh
 python -m pip install -r requirements.txt
