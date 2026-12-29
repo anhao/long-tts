@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="long-tts 普通话语音合成，三段 24 kHz 原声试听。">
+<title>long-tts · 普通话试听</title>
+<style>
+  :root{color-scheme:light;--ink:#122b32;--accent:#006854;--line:#d6e1df;--muted:#48656b;background:#f7faf9;color:var(--ink);font:16px/1.55 system-ui,"PingFang SC",sans-serif}
+  *{box-sizing:border-box}
+  body{max-width:740px;margin:auto;padding:0 22px 24px}
+  header,footer,.row,.brand{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  header{padding:26px 0;border-bottom:1px solid var(--line)}
+  a{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+  a:hover{text-decoration-thickness:2px}
+  a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+  .brand{font-size:22px;font-weight:750;letter-spacing:-.6px}
+  h1{font-size:clamp(26px,5vw,34px);margin:26px 0 4px;letter-spacing:-.04em}
+  .sub{margin:0 0 22px;color:var(--muted);font-size:15px}
+  article{padding:20px 22px;margin:12px 0;border:1px solid var(--line);border-radius:18px;background:white;scroll-margin:16px}
+  article:target,article:focus-within{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+  h2{font-size:clamp(17px,3.4vw,20px);line-height:1.55;margin:0;font-weight:600}
+  .row{align-items:baseline}
+  .row a{white-space:nowrap;font-size:13px}
+  audio{display:block;width:100%;margin-top:14px;height:44px}
+  footer{font-size:14px;flex-wrap:wrap;margin-top:24px}
+  footer a:first-child{padding:10px 17px;border-radius:9px;background:var(--accent);color:white;text-decoration:none;font-weight:600}
+  @media(max-width:460px){body{padding:0 14px 20px}article{padding:16px 14px}header{padding:18px 0}.row{gap:6px}audio{height:48px}}
+</style>
+<header>
+  <div class="brand"><svg width="30" height="32" viewBox="0 0 30 32" aria-hidden="true"><path d="M3 13v6m6-11v16M15 3v26m6-19v12m6-9v6" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/></svg>long-tts</div>
+  <a href="https://github.com/anhao/long-tts">GitHub ↗</a>
+</header>
+<main>
+  <h1>普通话试听</h1>
+  <p class="sub">v1.0.0　·　24 kHz 单声道　·　WAV</p>
+  <article id="welcome">
+    <div class="row"><h2 id="welcome-title">你回来啦，先坐下歇一会儿吧。</h2><a href="FP16-mixed.wav" download aria-label="下载第一句 WAV">WAV ↓</a></div>
+    <audio aria-labelledby="welcome-title" controls preload="metadata" src="FP16-mixed.wav"></audio>
+  </article>
+  <article id="airport">
+    <div class="row"><h2 id="airport-title">去机场需要在哪里换车？</h2><a href="airport.wav" download aria-label="下载第二句 WAV">WAV ↓</a></div>
+    <audio aria-labelledby="airport-title" controls preload="metadata" src="airport.wav"></audio>
+  </article>
+  <article id="order">
+    <div class="row"><h2 id="order-title">请不要取消订单，把时间改到明天下午三点半。</h2><a href="nova15.wav" download aria-label="下载第三句 WAV">WAV ↓</a></div>
+    <audio aria-labelledby="order-title" controls preload="metadata" src="nova15.wav"></audio>
+  </article>
+</main>
+<footer>
+  <a href="https://github.com/anhao/long-tts/releases/download/v1.0.0/long-tts.html">下载离线合成器 · 24.8 MB</a>
+  <a href="https://github.com/anhao/long-tts/releases/tag/v1.0.0">下载模型权重</a>
+</footer>
+<script>
+  const clips = document.querySelectorAll('audio');
+  for (const clip of clips) {
+    clip.addEventListener('play', () => {
+      for (const other of clips) {
+        if (other !== clip) other.pause();
+      }
+    });
+  }
+</script>
+</html>
