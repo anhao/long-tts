@@ -1,0 +1,7 @@
+{
+    global:
+        Java_io_github_anhao_longtts_LongTts_*;
+        long_tts_*;
+    local:
+        *;
+};

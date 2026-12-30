@@ -1,16 +1,18 @@
 # long-tts
 
-[中文](README.md) · [Listen online](https://anhao.github.io/long-tts/) · [Hugging Face](https://huggingface.co/Alone88/long-tts) · [v1.0.0](https://github.com/anhao/long-tts/releases/tag/v1.0.0)
+[中文](README.md) · [Listen online](https://anhao.github.io/long-tts/) · [Hugging Face](https://huggingface.co/Alone88/long-tts) · [v1.0.1](https://github.com/anhao/long-tts/releases/tag/v1.0.1)
 
 Offline Mandarin speech synthesis for phones, desktops and browsers. One voice, eight speaking styles and 24 kHz mono output.
 
 ## Downloads
 
-[FP32.pt](https://github.com/anhao/long-tts/releases/download/v1.0.0/FP32.pt) 34.81 MB · [FP16.pt](https://github.com/anhao/long-tts/releases/download/v1.0.0/FP16.pt) 17.45 MB · [INT8.pt](https://github.com/anhao/long-tts/releases/download/v1.0.0/INT8.pt) 8.98 MB · [INT4.pt](https://github.com/anhao/long-tts/releases/download/v1.0.0/INT4.pt) 5.06 MB
+| Platform | Files |
+| --- | --- |
+| Mobile · ARM64 | [HarmonyOS](https://github.com/anhao/long-tts/releases/download/v1.0.1/long-tts-harmonyos-arm64.zip) · [Android](https://github.com/anhao/long-tts/releases/download/v1.0.1/long-tts-android-arm64.aar) · [iOS](https://github.com/anhao/long-tts/releases/download/v1.0.1/long-tts-ios-arm64.zip) and [one .bin model](mobile/README.md) |
+| Browser | [Offline HTML](https://github.com/anhao/long-tts/releases/download/v1.0.1/long-tts.html) with the model and dictionary built in |
+| Python | [FP16.pt](https://github.com/anhao/long-tts/releases/download/v1.0.1/FP16.pt) · [FP32.pt](https://github.com/anhao/long-tts/releases/download/v1.0.1/FP32.pt) · [INT8.pt](https://github.com/anhao/long-tts/releases/download/v1.0.1/INT8.pt) · [INT4.pt](https://github.com/anhao/long-tts/releases/download/v1.0.1/INT4.pt) |
 
-For Python, pick one checkpoint. We recommend **FP16**. The offline player includes the model and dictionary.
-
-[Offline player](https://github.com/anhao/long-tts/releases/download/v1.0.0/long-tts.html) · [Checksums](SHA256SUMS) · [All files](https://github.com/anhao/long-tts/releases/tag/v1.0.0)
+Pick one mobile SDK and one model. Start with [FP16 · 18.02 MB](https://github.com/anhao/long-tts/releases/download/v1.0.1/long-tts-FP16.bin). [Integration guide](mobile/README.md) · [All files](https://github.com/anhao/long-tts/releases/tag/v1.0.1) · [Checksums](SHA256SUMS)
 
 ## Listen
 
@@ -28,9 +30,9 @@ For Python, pick one checkpoint. We recommend **FP16**. The offline player inclu
 
 ## Quick start
 
-**Browser**　[Download the offline HTML](https://github.com/anhao/long-tts/releases/download/v1.0.0/long-tts.html), open it in Chrome and enter a short Mandarin sentence to generate a WAV. The model is included.
+**Browser**　[Download the offline HTML](https://github.com/anhao/long-tts/releases/download/v1.0.1/long-tts.html), open it in Chrome and enter a short Mandarin sentence to generate a WAV. The model is included.
 
-**Python**　Place [FP16.pt](https://github.com/anhao/long-tts/releases/download/v1.0.0/FP16.pt) next to `render.py` and run the commands below from the repository root.
+**Python**　Place [FP16.pt](https://github.com/anhao/long-tts/releases/download/v1.0.1/FP16.pt) next to `render.py` and run the commands below from the repository root.
 
 ```sh
 python -m pip install -r requirements.txt
@@ -47,6 +49,6 @@ This reproduces the first clip. The greeting starts bright and softens after the
 | Huawei nova 15 · native, 4 threads | 45.0 ms | 55.9× |
 | Mac M5 · Chrome, 1 thread | 149.7 ms | 16.6× |
 
-We repeated the same five Mandarin sentences on each platform. Timings exclude model loading and playback. [Measurements](bench/platforms.csv)
+We repeated the same five Mandarin sentences on each platform. Timings exclude model loading and playback. The native numbers are for the original FP16 implementation. The new SDKs were cross-compiled without runtime testing. [Measurements](bench/platforms.csv)
 
 [Model card](MODEL_CARD.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)

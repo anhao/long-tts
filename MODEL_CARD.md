@@ -37,3 +37,11 @@ The model was trained for 100,000 steps. Paraformer transcription of synthesized
 
 Python 推理统一使用 FP32。量化文件的大小是存储占用。独立网页内嵌 18.02 MB 的端侧模型与词典，每次选择一种语气。
 Python expands weights to FP32 for inference. Sizes refer to storage. The offline HTML includes a separate 18.02 MB model with a Mandarin dictionary and supports one style per request.
+
+## Mobile SDK · 1.0.1
+
+[手机端下载与接入](mobile/README.md) · [Mobile models and SDKs](mobile/README.md)
+
+模型沿用 1.0 的同一组权重。移动端模型含发音词典，四档大小分别为 FP32 34.89 MB、FP16 18.02 MB、INT8 9.71 MB、INT4 5.89 MB。INT8 和 INT4 在加载时将主要矩阵展开为 FP16。
+
+The mobile files contain the dictionary and use the same 1.0 weights. The loader expands the main INT8 and INT4 matrices to FP16 at load time.
